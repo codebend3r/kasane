@@ -82,6 +82,14 @@ const ICONS: readonly Icon[] = [
     radius: 0,
     mark: layeredMark(560),
   },
+  // The mark alone, cropped close, for the in-app header.
+  {
+    file: "logo-mark.png",
+    size: 512,
+    background: TRANSPARENT,
+    radius: 0,
+    mark: layeredMark(540),
+  },
   {
     file: "favicon.png",
     size: 256,

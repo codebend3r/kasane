@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import logoMark from "@assets/logo-mark.png";
 import { COLOR, FONT, pressFeedback, SPACE } from "@/theme";
 
 const SHRINK_MS = 180;
 
 /**
- * The "Kasane" wordmark and its subheading in the global header, linking
- * home. `compact` animates the wordmark down to its phone size and drops the
- * subheading, which the home screen asks for while its grid is being scrolled.
+ * The logo mark, the "Kasane" wordmark and its subheading in the global
+ * header, linking home. `compact` animates the mark and wordmark down to their
+ * phone size and drops the subheading, which the home screen asks for while
+ * its grid is being scrolled.
  */
 export function HeaderWordmark({
   narrow,
@@ -41,6 +43,13 @@ export function HeaderWordmark({
     }),
   };
 
+  // The mark is a square as tall as the wordmark's line, so the two shrink
+  // together.
+  const markSize = {
+    width: wordmarkSize.lineHeight,
+    height: wordmarkSize.lineHeight,
+  };
+
   return (
     <Pressable
       onPress={onPress}
@@ -49,12 +58,19 @@ export function HeaderWordmark({
       accessibilityLabel="Kasane, go to home"
       style={(state) => [styles.pressable, pressFeedback(state)]}
     >
-      <Animated.Text
-        numberOfLines={1}
-        style={[styles.wordmark, narrow && styles.wordmarkNarrow, wordmarkSize]}
-      >
-        Kasane
-      </Animated.Text>
+      <View style={styles.lockup}>
+        <Animated.Image source={logoMark} accessible={false} style={markSize} />
+        <Animated.Text
+          numberOfLines={1}
+          style={[
+            styles.wordmark,
+            narrow && styles.wordmarkNarrow,
+            wordmarkSize,
+          ]}
+        >
+          Kasane
+        </Animated.Text>
+      </View>
       {/* The wide-tracked subheading is what pushes the header past a phone
           viewport once the back arrow is present, so drop it when narrow. */}
       {!narrow && !compact && (
@@ -80,6 +96,7 @@ const styles = StyleSheet.create({
     gap: SPACE.xs,
     flexShrink: 1,
   },
+  lockup: { flexDirection: "row", alignItems: "center", gap: SPACE.lg },
   // Scaled down rather than allowed to shrink-wrap, which broke "Kasane"
   // across two lines on a phone.
   wordmarkNarrow: { fontSize: 34, lineHeight: 38, letterSpacing: -1 },
