@@ -60,9 +60,15 @@ export function HeaderWordmark({
       {!narrow && !compact && (
         <>
           <Text style={styles.subheading}>
-            anime <Text style={styles.subAccent}>+</Text> manga
+            <Text style={styles.subAnime}>anime</Text> +{" "}
+            <Text style={styles.subManga}>manga</Text>
           </Text>
-          <View style={styles.rule} />
+          {/* The logo's three colours, in the order they cross the mark. */}
+          <View style={styles.rule}>
+            <View style={[styles.ruleSegment, styles.ruleAnime]} />
+            <View style={[styles.ruleSegment, styles.ruleOverlap]} />
+            <View style={[styles.ruleSegment, styles.ruleManga]} />
+          </View>
         </>
       )}
     </Pressable>
@@ -93,13 +99,11 @@ const styles = StyleSheet.create({
     fontFamily: FONT.bold,
     paddingBottom: SPACE.sm,
   },
-  subAccent: {
-    color: COLOR.accent,
-    fontFamily: FONT.bold,
-  },
-  rule: {
-    height: 4,
-    width: 64,
-    backgroundColor: COLOR.accent,
-  },
+  subAnime: { color: COLOR.sideAnime },
+  subManga: { color: COLOR.sideManga },
+  rule: { flexDirection: "row", height: 4, width: 96 },
+  ruleSegment: { flex: 1 },
+  ruleAnime: { backgroundColor: COLOR.sideAnime },
+  ruleOverlap: { backgroundColor: COLOR.textPrimary },
+  ruleManga: { backgroundColor: COLOR.sideManga },
 });

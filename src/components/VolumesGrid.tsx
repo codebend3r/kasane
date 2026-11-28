@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLOR.accentTranslucent,
   },
   variantBadgeText: {
-    color: COLOR.textOnAccent,
+    color: COLOR.textOnBright,
     fontSize: 10,
     letterSpacing: 0.6,
     fontFamily: FONT.bold,
