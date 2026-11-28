@@ -24,12 +24,12 @@ export const COLOR = {
   surface: "#17181b",
   /** Raised blocks that need to separate from `surface`. */
   surfaceRaised: "#2a2a2a",
-  /** Tinted background for notice banners (violet-shifted). */
-  surfaceNotice: "#1f1a2e",
+  /** Tinted background for notice banners (cyan-shifted). */
+  surfaceNotice: "#14212a",
   /** Barely-lifted panel: the side menu drawer. */
   surfaceSubtle: "#0f1013",
   /** Tinted background for a `danger`-accented callout. */
-  surfaceCallout: "#1b1524",
+  surfaceCallout: "#241815",
   /** Hairline dividers and input borders. */
   border: "#2a2c30",
   /** Edge of a panel that floats over the page, like the side menu. */
@@ -53,13 +53,14 @@ export const COLOR = {
   textFaint: "#6b7177",
   /** Text sitting on a bright fill: arc segments, badges, popovers. */
   textOnBright: "#000000",
-  /** Text sitting on the violet accent, such as the variant badge. */
-  textOnAccent: "#ffffff",
 
-  /** Brand violet: wordmark rule, links, active state, focus. */
-  accent: "#7c5cff",
+  /**
+   * Brand cyan: links, active state, focus. With `sideManga` coral and
+   * `textPrimary` white it makes up the three colours of the logo.
+   */
+  accent: "#5cdfff",
   /** Accent laid over cover art, where the art must still read through. */
-  accentTranslucent: "rgba(124, 92, 255, 0.92)",
+  accentTranslucent: "rgba(92, 223, 255, 0.92)",
   /** Advisory state: "arcs behind", "auto-estimated", "no mapping". */
   notice: "#ffd65c",
   /** Error text. Shares its value with `ARC_COLORS[1]`, which is unrelated. */
@@ -90,7 +91,9 @@ export const COLOR = {
 
 /** Fill of the badge naming which sides a series has. */
 export const BADGE_COLOR: Record<SeriesBadge, string> = {
-  both: COLOR.accent,
+  // White is where the logo's cyan and coral overlap, and it keeps this badge
+  // apart from `anime-only`, which shares its cyan with the accent.
+  both: COLOR.textPrimary,
   "manga-only": COLOR.sideManga,
   "anime-only": COLOR.sideAnime,
 };

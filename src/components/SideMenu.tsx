@@ -21,7 +21,9 @@ const SLIDE_MS = 220;
  */
 export function SideMenu() {
   const open = useSideMenu((s) => s.open);
+  const present = useSideMenu((s) => s.present);
   const close = useSideMenu((s) => s.close);
+  const settle = useSideMenu((s) => s.settle);
   const router = useRouter();
   const pathname = usePathname();
   const { width } = useWindowDimensions();
@@ -30,30 +32,22 @@ export function SideMenu() {
     ? Math.min(width * 0.82, PANEL_MAX_WIDTH)
     : PANEL_MAX_WIDTH;
 
-  // Kept mounted through the closing animation so the panel slides out rather
-  // than vanishing.
-  const [mounted, setMounted] = useState(open);
-  const [wasOpen, setWasOpen] = useState(open);
   const [slide] = useState(() => new Animated.Value(open ? 1 : 0));
 
-  // Adjusting state during render rather than in an effect: the panel has to
-  // be mounted before the opening animation runs.
-  if (wasOpen !== open) {
-    setWasOpen(open);
-    if (open) setMounted(true);
-  }
-
+  // The store keeps the drawer `present` through the closing slide, so the
+  // panel slides out rather than vanishing; `settle` ends that once the slide
+  // has run its course.
   useEffect(() => {
     Animated.timing(slide, {
       toValue: open ? 1 : 0,
       duration: SLIDE_MS,
       useNativeDriver: true,
     }).start(({ finished }) => {
-      if (finished && !open) setMounted(false);
+      if (finished) settle();
     });
-  }, [open, slide]);
+  }, [open, slide, settle]);
 
-  if (!mounted) return null;
+  if (!present) return null;
 
   const translateX = slide.interpolate({
     inputRange: [0, 1],

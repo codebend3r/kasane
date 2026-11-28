@@ -10,15 +10,16 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0c0c0e"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "app.netlify.kasane"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0c0c0e"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
@@ -29,7 +30,31 @@
       "output": "single"
     },
     "scheme": "kasane",
-    "plugins": ["expo-router", "expo-font"],
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Split",
+            "ios": "./assets/icons/icon-split.png",
+            "android": {
+              "foregroundImage": "./assets/icons/icon-split-foreground.png",
+              "backgroundColor": "#5cdfff"
+            }
+          },
+          {
+            "name": "Light",
+            "ios": "./assets/icons/icon-light.png",
+            "android": {
+              "foregroundImage": "./assets/icons/icon-light-foreground.png",
+              "backgroundColor": "#f5f5f5"
+            }
+          }
+        ]
+      ]
+    ],
     "experiments": {
       "typedRoutes": true,
       "tsconfigPaths": true
