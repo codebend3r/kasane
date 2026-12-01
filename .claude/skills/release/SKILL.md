@@ -5,7 +5,7 @@ description: Use when cutting a kasane release — bumping the version, tagging,
 
 # Release
 
-kasane ships one codebase to five targets. The version lives in **two** files that drift silently: `package.json` (npm/tooling) and `app.json` (`expo.version`, the user-visible app version on iOS and Android). They are currently out of sync.
+kasane ships one codebase to five targets. The version lives in **two** files that drift silently: `package.json` (npm/tooling) and `app.json` (`expo.version`, the user-visible app version on iOS and Android).
 
 ## Preflight
 
@@ -66,7 +66,7 @@ git push --follow-tags
 | ------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Web           | `bun run build:web`     | Netlify builds from `netlify.toml` on push. Verify the deploy, then check the MangaDex covers actually load — that path depends on the `/_mdx` proxy and the `no-referrer` policy, and it breaks silently. |
 | Desktop       | `bun run desktop:build` | Tauri 2 wraps `dist/`. Requires Rust and a `src-tauri/` created by `bunx tauri init` (see README). Keep the Tauri version in `src-tauri/tauri.conf.json` in step with `app.json`.                          |
-| iOS / Android | EAS Build               | **There is no `eas.json` in the repo** despite the README claiming EAS ships both. Create one (`bunx eas build:configure`) before promising a native release, or correct the README.                       |
+| iOS / Android | EAS Build               | `eas.json` exists (remote build numbers, auto-increment). For iOS testers use the `testflight` skill.                                                                                                      |
 
 ## Post-release
 
